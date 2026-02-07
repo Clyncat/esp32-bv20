@@ -1,0 +1,30 @@
+[package]
+name = "bvesp"
+version = "0.1.0"
+authors = ["Clyncat <supphakarin.ete@gmail.com>"]
+edition = "2021"
+resolver = "2"
+rust-version = "1.77"
+
+[[bin]]
+name = "bvesp"
+harness = false
+
+[profile.release]
+opt-level = "s"
+
+[profile.dev]
+debug = true
+opt-level = "z"
+
+[features]
+default = []
+experimental = ["esp-idf-svc/experimental"]
+
+[dependencies]
+log = "0.4"
+esp-idf-svc = "0.51"
+anyhow = "1.0"
+
+[build-dependencies]
+embuild = "0.33"
